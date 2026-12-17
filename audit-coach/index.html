@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBP Audit Coach</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: practitioner coach, plain and direct, for working adults
+   IDEA: an editorial audit dossier: numbered findings, mono labels, mint rules
+   PICTURE: the check card, with its numbered label and the three big marks
+   COLOUR and TYPE: Joy Nneji's UDC system: Stygian, Digital Mint, Ultramarine, Snowbound; Heros (Helvetica fallback) with Roboto Mono labels
+   LAYOUT: top bar, numbered rail left, check card centre, scorecard and subscribe card right */
+:root{color-scheme:light;--bg:#FFFFFF;--surf:#EBF4FB;--card:#FFFFFF;--ink:#1D1F21;--soft:#5B646C;--line:#D2DDE6;--blue:#0411D9;--blueBg:rgba(4,17,217,.06);--mint:#42FF88;--mintLine:#1FC765;--ultra:#0411D9;--snow:#EBF4FB;--pass:#1D1F21;--passBg:rgba(66,255,136,.30);--fix:#0411D9;--fixBg:rgba(4,17,217,.09);--ask:#1D1F21;--askBg:#DFE7EE;--mono:'Roboto Mono',ui-monospace,monospace}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surf);color:var(--ink);font:16px/1.55 'TeX Gyre Heros','Helvetica Neue',Helvetica,Arimo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.appbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.mark0{font:500 12px var(--mono);letter-spacing:.14em;color:var(--soft);opacity:.8}
+.appbar h1{font-size:20px}
+.appbar .sub0{font-size:13px;color:var(--soft)}
+.biz{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 16px;min-height:40px;cursor:pointer;font-weight:500;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill.fill{background:var(--mint);color:#1D1F21;border-color:var(--mintLine);font-weight:700}
+#copy{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+.meter{height:4px;background:var(--line)}.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+</style>
+<header class="appbar">
+<div><div class="mark0">UNDERSTANDING DIGITAL CULTURE</div><h1>GBP Audit Coach</h1><div class="sub0">The Digital Consultant Starter Pack · 14 checks for any Google listing · independent tool, not made by Google</div></div>
+<div class="biz" id="bizbar"></div>
+</header>
+<div class="meter"><i id="meter"></i></div>
+
+<style>
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:20px;max-width:1360px;margin:0 auto;padding:20px max(3vw,16px) 48px}
+.rail{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;align-self:start;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.grp{font:500 11px var(--mono);color:var(--soft);padding:14px 12px 4px;letter-spacing:.12em;text-transform:uppercase}
+.rail button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:8px 12px;border-radius:4px;color:var(--ink);cursor:pointer;min-height:40px;font-size:14px}
+.rail button[aria-current=true]{background:var(--blueBg);color:var(--blue);font-weight:500}
+.st{flex:none;width:24px;height:22px;border-radius:3px;border:1px solid var(--line);display:grid;place-items:center;font:500 10px var(--mono)}
+.st.PASS{background:var(--mint);border-color:var(--mintLine);color:#1D1F21}.st.FIX{background:var(--ultra);border-color:var(--ultra);color:var(--snow)}.st.ASK{background:var(--askBg);border-color:var(--soft);color:var(--ink)}
+.main{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.5vw,28px)}
+.kick{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-bottom:10px;border-bottom:2px solid var(--mint);display:inline-block;animation:rule .6s ease both}@keyframes rule{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.card h2{font-size:clamp(24px,3vw,34px);margin-top:14px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.lb{background:var(--surf);border-radius:4px;padding:14px 16px}
+.lb h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.lb p{margin:0;font-size:15px}
+.look{border-left:3px solid var(--mint);padding:4px 0 4px 14px;margin:0 0 16px}
+.look ol{margin:6px 0 0;padding-left:20px}
+.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.gb div{border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:15px}
+.gb b{display:block;font-size:13px;margin-bottom:2px}
+.ex{background:var(--blueBg);border-left:2px solid var(--blue);border-radius:0;padding:12px 14px;font-size:15px;margin-bottom:20px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mk{border:1px solid var(--line);background:var(--bg);border-radius:4px;color:var(--ink);padding:12px;min-height:64px;cursor:pointer;text-align:left}
+.mk b{display:block;font:500 14px var(--mono);letter-spacing:.12em}.mk span{font-size:13px;color:var(--soft)}
+.mk[aria-pressed=true].PASS{background:var(--passBg);border-color:var(--mintLine)}.mk[aria-pressed=true].PASS b{color:var(--pass)}
+.mk[aria-pressed=true].FIX{background:var(--fixBg);border-color:var(--ultra)}.mk[aria-pressed=true].FIX b{color:var(--fix)}
+.mk[aria-pressed=true].ASK{background:var(--askBg);border-color:var(--soft)}
+label.f{display:block;font-weight:500;font-size:14px;margin:16px 0 6px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--bg);min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--soft);margin-top:6px}
+</style>
+<main class="wrap">
+<nav class="rail" id="rail" aria-label="Checks"></nav>
+<section class="main" id="main" aria-live="polite"></section>
+
+<style>
+.side{display:flex;flex-direction:column;gap:16px;align-self:start;position:sticky;top:76px}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.score div{border-radius:4px;padding:10px;text-align:center}
+.score b{display:block;font-size:30px;font-weight:700}
+.score span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.s1{background:var(--mint);color:#1D1F21}.s2{background:var(--ultra);color:#FFFFFF}.s3{background:var(--askBg);color:var(--ask)}.sub{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--mint);border-radius:4px;padding:14px 16px;box-shadow:none}.sub .m{font:500 11px var(--mono);letter-spacing:.14em;color:var(--soft)}.sub p{color:var(--ink);font-size:14px;line-height:1.45;margin:6px 0 0}.sub a{color:var(--blue);font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;display:inline-block;margin-top:10px}.sub a:hover{text-decoration:underline}
+.side h3{font-size:16px}
+.side p{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:1100px){.wrap{grid-template-columns:230px minmax(0,1fr)}.side{grid-column:1/-1;position:static}}
+@media(max-width:760px){.appbar{position:static}.wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static;max-height:none;display:flex;overflow-x:auto;gap:4px}.grp{display:none}.rail button{flex:none;width:auto;padding:8px}.rail .lbl{display:none}.marks{grid-template-columns:minmax(0,1fr)}.biz{margin-left:0}}
+</style>
+<aside class="side">
+<div class="card"><h3>Scorecard</h3><div class="score"><div class="s1"><b id="nP">0</b><span>Pass</span></div><div class="s2"><b id="nF">0</b><span>Fix</span></div><div class="s3"><b id="nA">0</b><span>Ask</span></div></div><p id="left">14 checks to go</p></div>
+<div class="card"><h3>How to use this</h3><p>Open the business on Google Maps in another tab. For each check, read it, refer to Google Maps, then score it. Your work is saved on this device.</p></div>
+<div class="card sub"><div class="m">UNDERSTANDING DIGITAL CULTURE</div><p>What’s actually happening online, and what to do with it.</p><a href="https://understandingdigitalculture.substack.com" target="_blank" rel="noopener">SUBSCRIBE ON SUBSTACK →</a></div>
+</aside>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(32,33,36,.5);display:none;place-items:center;z-index:9;padding:16px}
+.dlg.show{display:grid}
+.dlg .card{max-width:420px}
+.quiz .q{font-weight:500;margin:10px 0}
+.quiz button.o{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px;margin:0 0 8px;min-height:44px;cursor:pointer}
+.quiz button.o.right{background:var(--passBg);border-color:var(--pass)}
+.quiz button.o.wrong{background:var(--fixBg);border-color:var(--fix)}
+.sum h3{font-size:16px;margin:20px 0 8px}
+.sum ul{margin:0;padding-left:20px}
+.sum li{margin-bottom:6px}
+pre.out{white-space:pre-wrap;background:var(--surf);border-radius:8px;padding:14px;font:14px/1.5 'Roboto Mono',monospace;max-height:320px;overflow:auto}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="card"><h2 id="dlgt" style="font-size:20px">Start a new audit?</h2><p style="color:var(--soft)">This clears the current audit on this device. Copy it first if you need it.</p><div class="nav"><button class="pill" id="dno">Cancel</button><button class="pill fill" id="dyes">Clear and start new</button></div></div></div>
+
+<script>
+{
+const G=[
+{g:'Who you are',ids:[0,1,2],quiz:{q:'A pizza place changes its profile name to “Tony’s Pizza Best Pizza Vancouver.” What is the problem?',o:['Keyword stuffing: the name must match the real sign','The name is too short','Nothing, it helps people find them'],a:0,e:'Extra words in the name break Google’s rules and can get a profile suspended.'}},
+{g:'How to reach you',ids:[3,4],quiz:{q:'The website says (604) 555-0101. The profile says (604) 555-0110. How do you mark it?',o:['PASS, it’s close enough','FIX, the details must match exactly','ASK the owner'],a:1,e:'Name, address and phone should match everywhere. One wrong digit sends calls to a stranger.'}},
+{g:'What you offer',ids:[5,6,7],quiz:{q:'The short line under the business name on Maps is…',o:['Always written by the owner','Often Google’s own summary, not the owner’s description','A customer review'],a:1,e:'The owner’s description is under About, labeled “From the business.” If it’s missing, Google fills the gap.'}},
+{g:'Proof and trust',ids:[8,9,10],quiz:{q:'What is the fastest way to check if an owner replies to complaints?',o:['Read the newest reviews','Sort reviews by lowest rating','Count the stars'],a:1,e:'The lowest-rated reviews are where replies matter most, and where silence is easy to spot.'}},
+{g:'Activity and contact',ids:[11,12,13],quiz:{q:'You can’t see whether messaging is turned on. How do you mark it?',o:['FIX','PASS','ASK'],a:2,e:'If only the owner can see it, mark ASK and write it as a question for your first conversation.'}}
+];
+const C=[
+{t:'Main category is the most specific one',what:'The one main label that tells Google what kind of business this is, like “Tea house” or “Barber shop.”',why:'Most of the time a profile shows up in search, it’s from a category search like “barber near me,” not someone typing the name. The wrong category means showing up for the wrong searches.',look:['Find the category under the business name.','Ask: is this the most specific true label?'],good:'Specific and true: “Ramen restaurant,” not just “Restaurant.”',bad:'Too general, or a category for something they don’t mainly do.',ex:'Fern & Kettle: “Tea house.” Specific and true. PASS.',ask:'What do most of your customers come in for?'},
+{t:'Secondary categories match real services',what:'Up to nine extra categories for other things the business really does, like “Bakery” for a café that bakes.',why:'They help the business appear in more searches, but padding with unrelated categories can hurt.',look:['Secondary categories usually aren’t shown to the public.','Read the review topics: what do customers mention again and again?'],good:'An extra category backed by what customers talk about.',bad:'Categories added just to appear in more searches.',ex:'Fern & Kettle: not visible. Reviews mention tea to take home, so “Tea store” might fit. ASK.',ask:'Which extra categories are set up, and do they all match what you sell?'},
+{t:'Name matches the real sign, no added keywords',what:'The business name exactly as customers see it on the sign, receipts and website.',why:'Adding keywords like a city or “best” breaks Google’s rules and can get the profile suspended.',look:['Compare the profile name to the sign in the photos or Street View.','Look for extra words after the real name.'],good:'Just the real name.',bad:'“Joe’s Pizza – Best Pizza Downtown Vancouver.”',ex:'Fern & Kettle: just the name on the sign. PASS.',ask:'Is this exactly the name on your sign?'},
+{t:'Name, address and phone match the website',what:'NAP: name, address, phone. They should be identical on the profile, the website and other listings.',why:'Matching details help Google trust the listing.',look:['Write down the profile’s address and phone.','Open the website and check the footer and contact page.'],good:'Identical details in both places.',bad:'A missing address on the website, an old phone number, a different unit number.',ex:'Fern & Kettle: the listing is complete, but the website shows no street address. FIX.',ask:'Has the address or phone changed in the last few years?'},
+{t:'Hours are correct, including holidays',what:'Regular weekly hours, plus special hours for holidays and closures.',why:'Holidays are one of the main reasons people check hours. That can turn into a bad review.',look:['Open the hours list on the profile.','Compare with the website or the sign on the door.','Near a holiday, check for special hours.'],good:'Hours match the website, with holiday hours set ahead of time.',bad:'Old hours, or no holiday hours a week before a holiday.',ex:'Fern & Kettle: regular hours match the website, but no holiday hours are set for the season. ASK.',ask:'What are your holiday hours this season?'},
+{t:'Plain-language description, no stuffing, no AI text',what:'The owner’s own description, up to 750 characters, under About as “From the business.”',why:'It tells customers, and Google’s AI answers, what the place is in the owner’s words. Stuffed or AI-sounding text puts people off, and they trust the listing less.',look:['Open the About tab.','Look for “From the business.” The line under the name is often Google’s summary.'],good:'What it is, what it sells, why go, in plain words.',bad:'Missing, a list of keywords or vague words like “elevate your experience.”',ex:'Fern & Kettle: no “From the business” description, so Google’s summary shows instead. FIX.',ask:'In one sentence, why do regulars choose you?'},
+{t:'Services or products are listed',what:'Menus, product lists or service lists on the profile.',why:'They answer “do they have…?” before a customer needs to ask.',look:['Check the Menu, Products or Services tabs.','Click any menu link to see if it works.'],good:'A current menu or service list.',bad:'Empty, or a menu link that’s broken.',ex:'Fern & Kettle: the menu link works and popular teas are listed. PASS.',ask:'Is the menu on the profile up to date?'},
+{t:'Attributes are filled in',what:'Facts like accessible entrance, patio, Wi-Fi, payment types and identity attributes.',why:'People filter by these, and some searches match them, like “cafe with patio.”',look:['Open the About tab.','Check that what’s listed is true and nothing obvious is missing.'],good:'Accurate, complete facts.',bad:'Empty sections, or wrong facts like a patio that doesn’t exist.',ex:'Fern & Kettle: step-free entrance, patio, Wi-Fi and takeout, all true. PASS.',ask:'Anything customers ask about that isn’t listed, like parking or payment?'},
+{t:'Photos are recent and varied',what:'Photos from the owner and from customers.',why:'Photos help people recognize the place and decide to visit. Recent photos show the business is active.',look:['Open Photos, then “By owner.”','Check the dates and the mix: outside, inside, products, team.'],good:'Recent owner photos of the outside, inside, products and team.',bad:'Only customer photos, or owner photos from years ago.',ex:'Fern & Kettle: owner photos from this season of the storefront, room and teapots. PASS.',ask:'When did you last add photos yourself?'},
+{t:'Reviews are recent',what:'How many reviews there are and how often new ones arrive.',why:'Reviews are a big part of prominence. Fresh reviews tell Google and customers the place is busy now.',look:['Open Reviews and sort by Newest.','Note the dates of the last few.'],good:'New reviews every month.',bad:'The newest review is a year old.',ex:'Fern & Kettle: new reviews arrive every month. PASS.',ask:'Do you ever ask happy customers for a review?'},
+{t:'Owner replies to reviews, bad ones too',what:'Public responses from the owner under reviews.',why:'Future customers read the reply more than the complaint. Silence looks like nobody cares.',look:['Sort reviews by Lowest rating.','Look for “Response from the owner.”'],good:'Calm, specific replies to good and bad reviews.',bad:'No replies, or angry ones.',ex:'Fern & Kettle: three 1-star reviews, none answered. FIX.',ask:'Who would reply to reviews if we set it up?'},
+{t:'A Google Post in the last 30 days',what:'Updates the owner publishes: news, offers, events.',why:'Posts show someone is home, and give people a reason to visit now.',look:['On the Overview, look for updates from the owner.','“Updates by visitors” are not owner posts.'],good:'A post in the last month.',bad:'No owner posts, or the last one is very old.',ex:'Fern & Kettle: no owner posts; one visitor update from two years ago. FIX.',ask:'What’s new this month that customers should know?'},
+{t:'Website and booking or menu links work',what:'The links on the profile: website, menu, booking or ordering.',why:'A broken link loses the customer at the last step.',look:['Click every link on the profile.','Check it opens the right page, on a phone too.'],good:'Every link opens the right page.',bad:'Dead links, or links to an old site.',ex:'Fern & Kettle: the website and menu links open correctly. PASS.',ask:'Do you take bookings or orders online anywhere?'},
+{t:'Messaging is set up or deliberately off',what:'Ways to message the business from the profile, like WhatsApp or text.',why:'If messaging is on, it must be answered. Slow or no replies frustrate customers.',look:['This setting is usually only visible to the owner.','If you see a Message button, note it.'],good:'On and answered quickly, or off on purpose.',bad:'On, but nobody answers.',ex:'Fern & Kettle: not visible from outside. ASK.',ask:'Can customers message you from Google, and who answers?'}
+];
+const KEY='udcaudit1';
+let A={biz:'',area:'',i:-1,m:{},ev:{},fx:{},qs:{},quiz:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)A=Object.assign(A,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const mapUrl=()=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((A.biz+' '+A.area).trim());
+const grpOf=i=>G.findIndex(g=>g.ids.includes(i));
+
+function bizbar(){$('bizbar').innerHTML=A.biz?`<span style="font-weight:500">${esc(A.biz)}</span><a class="pill" href="${mapUrl()}" target="_blank" rel="noopener">Open in Maps</a><button class="pill" id="newA">New audit</button>`:''}
+function rail(){let h=`<button data-go="-1" ${A.i===-1?'aria-current="true"':''}><span class="st">i</span><span class="lbl">Start</span></button>`;G.forEach(g=>{h+=`<div class="grp">${g.g}</div>`;g.ids.forEach(i=>{const m=A.m[i]||'';h+=`<button data-go="${i}" ${A.i===i?'aria-current="true"':''}><span class="st ${m}">${m?m[0]:i+1}</span><span class="lbl">${esc(C[i].t)}</span></button>`})});h+=`<div class="grp">Finish</div><button data-go="99" ${A.i===99?'aria-current="true"':''}><span class="st">✓</span><span class="lbl">Summary and copy</span></button>`;$('rail').innerHTML=h}
+function score(){const v=Object.values(A.m);$('nP').textContent=v.filter(x=>x==='PASS').length;$('nF').textContent=v.filter(x=>x==='FIX').length;$('nA').textContent=v.filter(x=>x==='ASK').length;const n=v.length;$('left').textContent=n===14?'All 14 checks marked. Open the summary.':`${14-n} checks to go`;$('meter').style.width=(n/14*100)+'%'}
+
+function start(){return`<div class="card"><div class="kick">Start here</div><h2>Audit a real profile and learn why each check matters</h2><p style="color:var(--soft);max-width:65ch">You use only what anyone can see on Google Maps, so you can audit any business. Each check teaches you what it is and why it matters. The examples use Fern &amp; Kettle, a fictional tea house.</p><div class="learn"><div class="lb"><h3>PASS</h3><p>Done well. No changes.</p></div><div class="lb"><h3>FIX</h3><p>You can see a problem and could improve it.</p></div><div class="lb"><h3>ASK</h3><p>Only the owner knows. It becomes a question.</p></div></div><form id="startF"><label class="f" for="biz">Business name</label><input type="text" id="biz" value="${esc(A.biz)}" placeholder="e.g. Fern &amp; Kettle" required><label class="f" for="area">Neighborhood or city</label><input type="text" id="area" value="${esc(A.area)}" placeholder="e.g. Vancouver"><div class="nav"><span></span><button class="pill fill" type="submit">${A.biz?'Continue':'Start the audit'}</button></div></form></div>`}
+function check(i){const c=C[i],m=A.m[i]||'';return`<div class="card"><div class="kick">${G[grpOf(i)].g} · Check ${i+1} of 14</div><h2>${esc(c.t)}</h2><div class="learn"><div class="lb"><h3>What this is</h3><p>${esc(c.what)}</p></div><div class="lb"><h3>Why it matters</h3><p>${esc(c.why)}</p></div></div><div class="look"><b>Where to look on Maps</b><ol>${c.look.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${A.biz?`<a class="pill" style="margin-top:10px" href="${mapUrl()}" target="_blank" rel="noopener">Open ${esc(A.biz)} in Maps</a>`:''}</div><div class="gb"><div><b style="color:var(--pass)">Good looks like</b>${esc(c.good)}</div><div><b style="color:var(--fix)">Common problems</b>${esc(c.bad)}</div></div><div class="ex"><b>Example.</b> ${esc(c.ex)}</div><div class="marks" role="group" aria-label="Your mark">${[['PASS','Done well'],['FIX','I can improve it'],['ASK','Only the owner knows']].map(([k,s])=>`<button class="mk ${k}" data-mark="${k}" aria-pressed="${m===k}"><b>${k}</b><span>${s}</span></button>`).join('')}</div><label class="f" for="ev">Evidence: what did you see?</label><textarea id="ev" placeholder="Write what you saw, so someone else could check it.">${esc(A.ev[i]||'')}</textarea>${m==='FIX'?`<label class="f" for="fx">Your fix</label><textarea id="fx" placeholder="What would you change, in plain words?">${esc(A.fx[i]||'')}</textarea>`:''}${m==='ASK'?`<label class="f" for="qs">Your question for the owner</label><input type="text" id="qs" value="${esc(A.qs[i]??c.ask)}">`:''}<div class="nav"><button class="pill" data-go="${i-1}">Back</button><button class="pill fill" id="nextBtn">${G[grpOf(i)].ids.at(-1)===i&&A.quiz[grpOf(i)]===undefined?'Quick check':'Next'}</button></div></div>`}
+function quiz(g){const q=G[g].quiz,ans=A.quiz[g];return`<div class="card quiz"><div class="kick">Quick check · ${G[g].g}</div><h2>Test yourself</h2><p class="q">${esc(q.q)}</p>${q.o.map((o,k)=>`<button class="o ${ans!==undefined?(k===q.a?'right':k===ans?'wrong':''):''}" data-qa="${k}" data-g="${g}" ${ans!==undefined?'disabled':''}>${esc(o)}</button>`).join('')}${ans!==undefined?`<p><b>${ans===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</p>`:''}<div class="nav"><span></span><button class="pill fill" data-go="${g===G.length-1?99:G[g+1].ids[0]}" ${ans===undefined?'disabled':''}>Continue</button></div></div>`}
+function summaryText(){const L=[];L.push(`Google Business Profile audit: ${A.biz||'[business]'}${A.area?', '+A.area:''}`);const v=Object.values(A.m);L.push(`Checked: ${new Date().toLocaleDateString()} · Pass ${v.filter(x=>x==='PASS').length} · Fix ${v.filter(x=>x==='FIX').length} · Ask ${v.filter(x=>x==='ASK').length}`,'');const sec=(k,title,fn)=>{const ids=C.map((_,i)=>i).filter(i=>A.m[i]===k);if(ids.length){L.push(title);ids.forEach(i=>L.push(fn(i)));L.push('')}};sec('PASS','WORKING WELL',i=>`- ${C[i].t}${A.ev[i]?': '+A.ev[i]:''}`);sec('FIX','TO FIX',i=>`- ${C[i].t}${A.ev[i]?'. Seen: '+A.ev[i]:''}${A.fx[i]?'. Fix: '+A.fx[i]:''}`);sec('ASK','QUESTIONS FOR THE OWNER',i=>`- ${A.qs[i]??C[i].ask}`);const un=C.map((_,i)=>i).filter(i=>!A.m[i]);if(un.length)L.push(`Not checked yet: ${un.map(i=>i+1).join(', ')}`);return L.join('\n')}
+function summary(){const n=Object.keys(A.m).length;const fixes=C.map((_,i)=>i).filter(i=>A.m[i]==='FIX');return`<div class="card sum"><div class="kick">Finish</div><h2>Your audit summary</h2><p style="color:var(--soft)">${n}/14 checks marked. Copy this into your pitch deck, your one-page review or an email to the owner.</p><h3>Top fixes to lead with</h3>${fixes.length?`<ul>${fixes.slice(0,3).map(i=>`<li><b>${esc(C[i].t)}.</b> ${esc(A.fx[i]||'Add your fix on that check.')}</li>`).join('')}</ul>`:'<p>No FIX marks yet.</p>'}<h3>Copy-ready text</h3><pre class="out" id="out">${esc(summaryText())}</pre><div class="nav"><button class="pill" data-go="13">Back</button><button class="pill fill" id="copy">Copy audit</button></div><p class="hint" id="copied"></p></div>`}
+
+function render(){bizbar();rail();score();const i=A.i;let h;if(i===-1)h=start();else if(i===99)h=summary();else if(typeof i==='string'&&i.startsWith('q'))h=quiz(+i.slice(1));else h=check(i);$('main').innerHTML=h;save()}
+function go(i){A.i=i;render();window.scrollTo({top:0,behavior:'smooth'})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go!==undefined){const n=+b.dataset.go;go(n<-1?-1:n);return}
+if(b.dataset.mark){const i=A.i;A.m[i]=A.m[i]===b.dataset.mark?undefined:b.dataset.mark;if(!A.m[i])delete A.m[i];render();return}
+if(b.dataset.qa!==undefined){A.quiz[b.dataset.g]=+b.dataset.qa;render();return}
+if(b.id==='nextBtn'){const i=A.i,g=grpOf(i);if(G[g].ids.at(-1)===i)go(A.quiz[g]===undefined?'q'+g:(g===G.length-1?99:i+1));else go(i+1);return}
+if(b.id==='copy'){navigator.clipboard.writeText(summaryText()).then(()=>$('copied').textContent='Copied. Paste it wherever you need it.').catch(()=>{$('copied').textContent='Copy blocked here. Select the text above and copy it.'});return}
+if(b.id==='newA'){$('dlg').classList.add('show');$('dyes').focus();return}
+if(b.id==='dno'){$('dlg').classList.remove('show');return}
+if(b.id==='dyes'){A={biz:'',area:'',i:-1,m:{},ev:{},fx:{},qs:{},quiz:{}};$('dlg').classList.remove('show');render()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='startF')return;e.preventDefault();A.biz=$('biz').value.trim();A.area=$('area').value.trim();if(A.biz)go(0)});
+document.addEventListener('input',e=>{const i=A.i;if(e.target.id==='ev')A.ev[i]=e.target.value;else if(e.target.id==='fx')A.fx[i]=e.target.value;else if(e.target.id==='qs')A.qs[i]=e.target.value;else return;save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('show')});
+render();
+}
+</script>
+</body>
+</html>

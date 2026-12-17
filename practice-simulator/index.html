@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBP Practice Simulator</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: friendly coach, plain words for ESL learners
+   IDEA: a flight simulator for a shop's listing, set as an editorial dossier
+   PICTURE: the live profile card that fills in as people work
+   COLOUR and TYPE: Joy Nneji's UDC system: Stygian, Digital Mint, Ultramarine, Snowbound; Heros (Helvetica fallback) with Roboto Mono labels
+   LAYOUT: app bar with tabs and progress, then steps | lesson and form | live card */
+:root{color-scheme:light;--bg:#EBF4FB;--paper:#FFFFFF;--ink:#1D1F21;--soft:#5B646C;--line:#D2DDE6;--tea:#0411D9;--tea2:rgba(4,17,217,.07);--sun:#42FF88;--mintLine:#1FC765;--ok:#42FF88;--bad:#0411D9;--on:#1D1F21;--ultra:#0411D9;--mono:'Roboto Mono',ui-monospace,monospace}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'TeX Gyre Heros','Helvetica Neue',Helvetica,Arimo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#FFFFFF;color:var(--ink);border-bottom:1px solid var(--line);padding:20px max(5vw,16px) 0}
+.top h1{font-size:clamp(28px,4vw,44px)}
+.top p{margin:6px 0 0;color:var(--soft);max-width:70ch}
+.tag{display:inline-block;margin-top:12px;border:1px solid var(--line);color:var(--soft);border-radius:3px;padding:4px 10px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}.mark0{font:500 12px var(--mono);letter-spacing:.14em;color:var(--soft);margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 16px;min-height:48px;background:none;color:var(--soft);cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--tea);border-bottom-color:var(--sun)}.tabs button{font-family:var(--mono)!important;letter-spacing:.06em}
+.bar{height:6px;background:var(--line);border-radius:99px;margin:16px 0 0;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.prog{font-size:14px;color:var(--soft);margin-top:6px;padding-bottom:12px}
+</style>
+<header class="top">
+<div class="mark0">UNDERSTANDING DIGITAL CULTURE</div><h1>GBP Practice Simulator</h1>
+<p>From the Digital Consultant Starter Pack. Set up and manage a Google Business Profile for a fictional tea house. Make the choices an owner or manager makes and get feedback on each one.</p>
+<span class="tag">Practice only · fictional business · not made by or connected to Google</span>
+<div class="tabs" role="tablist">
+<button role="tab" id="tab-setup" aria-selected="true">1 · Set up the profile</button>
+<button role="tab" id="tab-edit" aria-selected="false">2 · Edit and manage</button>
+</div>
+<div class="bar"><i id="barfill"></i></div>
+<div class="prog" id="progtext">0 of 12 tasks done</div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr) 340px;gap:24px;padding:24px max(5vw,16px) 48px;max-width:1400px;margin:0 auto}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps button{width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;padding:10px 12px;min-height:44px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.steps button[aria-current=step]{border-color:var(--tea);box-shadow:inset 4px 0 0 var(--sun)}
+.dot{flex:none;width:26px;height:24px;border-radius:3px;font-family:var(--mono)!important;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--tea2);color:var(--ink)}
+.done .dot{background:var(--ok);color:var(--on)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,32px)}
+.panel h2{font-size:clamp(24px,3vw,32px)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 18px}.lb{background:var(--bg);border-radius:8px;padding:12px 14px}.lb h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tea);margin-bottom:6px}.lb p{margin:0;font-size:15px}
+.brief{background:var(--tea2);border-left:2px solid var(--tea);border-radius:0;padding:14px 16px;margin:0 0 18px}
+.brief b{display:block;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tea);margin-bottom:6px}
+.field{margin:0 0 16px}
+.field label,.legend{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FFFFFF;min-height:44px}
+textarea{min-height:130px;resize:vertical}
+.count{font-size:14px;color:var(--soft);text-align:right}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 8px;cursor:pointer;background:#FFFFFF}
+.opt input{width:20px;height:20px;margin-top:2px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.hours{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) 90px;gap:8px;align-items:center;margin-bottom:6px}
+.hours input[type=text]{min-height:40px;padding:6px 10px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{border:1px solid var(--mintLine);border-radius:4px;padding:10px 24px;min-height:44px;font-weight:700;cursor:pointer;background:var(--sun);color:var(--on)}
+.btn.ghost{background:transparent;color:var(--tea);border:1px solid var(--line)}
+.fb{margin-top:16px;border-radius:12px;padding:12px 16px;display:none}
+.fb.show{display:block}
+.fb.good{background:rgba(66,255,136,.25);color:var(--ink);border-left:2px solid var(--mintLine)}
+.fb.warn{background:rgba(4,17,217,.08);color:var(--ink);border-left:2px solid var(--tea)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:1100px){.wrap{grid-template-columns:200px minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.steps{flex-direction:row;overflow-x:auto;padding-bottom:4px}.steps li{flex:none}.steps button span.lbl{display:none}.hours{grid-template-columns:80px minmax(0,1fr) minmax(0,1fr) 70px}}
+</style>
+<main class="wrap">
+<nav aria-label="Tasks"><ol class="steps" id="steps"></ol></nav>
+<section class="panel" id="panel" aria-live="polite"></section>
+
+<style>
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.hero{height:120px;background:linear-gradient(160deg,#2a35e6,#0411D9 60%,#030b9a);position:relative}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.cbody{padding:16px 18px}
+.cname{font-size:22px;font-weight:500;line-height:1.15}
+.cmeta{color:var(--soft);font-size:15px;margin-top:4px}
+.crow{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.crow b{flex:none;width:76px;color:var(--soft);font-weight:500}
+.empty{color:var(--bad);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--tea2);border-radius:99px;padding:3px 10px;font-size:13px}
+.note{font-size:13px;color:var(--soft);padding:0 4px}
+</style>
+<aside class="side">
+<div class="card" aria-label="Live profile preview">
+<div class="hero"><svg viewBox="0 0 340 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="40" y="38" width="260" height="82" fill="#f3efe6"/><rect x="40" y="30" width="260" height="14" fill="#e8a33d"/><path d="M40 44h260l-12 14H52z" fill="#c98a2c"/><rect x="70" y="66" width="70" height="54" fill="#1d4d3f"/><rect x="160" y="62" width="110" height="40" fill="#bcd3c7"/><circle cx="215" cy="82" r="10" fill="#f3efe6"/><path d="M209 82h12M215 76v12" stroke="#1d4d3f" stroke-width="2"/><rect x="0" y="114" width="340" height="6" fill="#163b31"/></svg></div>
+<div class="cbody" id="preview"></div>
+</div>
+<p class="note">Live preview of what customers would see. Fictional business; sample content for practice.</p>
+<div class="card" style="border-left:2px solid var(--sun);border-radius:4px;padding:14px 16px"><div style="font:500 11px var(--mono);letter-spacing:.14em;color:var(--soft)">UNDERSTANDING DIGITAL CULTURE</div><p style="margin:6px 0 0;font-size:14px;line-height:1.45">What’s actually happening online, and what to do with it.</p><a href="https://understandingdigitalculture.substack.com" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:var(--tea);font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none">SUBSCRIBE ON SUBSTACK →</a></div>
+</aside>
+</main>
+
+<script>
+{
+const S={tab:'setup',i:0,done:{},v:{email:'',claim:'',name:'',cat:'',type:'',addr:'',phone:'',web:'',verify:'',desc:'',attrs:[],hours:{},special:'',reply:'',post:'',cta:'',cat2:[],photos:[]}};
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+DAYS.forEach(d=>S.v.hours[d]={o:'',c:'',closed:false});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+const STUFF=/\b(best|cheap|top|#1|near me|vancouver|number one|deals?)\b|[|]|\s-\s/i;
+const owner='Owner’s notes';
+const opt=(name,val,label,type='radio',checked=false)=>`<label class="opt"><input type="${type}" name="${name}" value="${esc(val)}" ${checked?'checked':''}><span>${label}</span></label>`;
+
+const SETUP=[
+{t:'Account',what:'Every Business Profile is owned by a Google account. That account controls who else can manage it.',h:'Choose the Google account',why:'The profile belongs to whoever owns the account. Owners should use a business account they control, then add helpers as Managers.',
+ f:()=>`<div class="brief"><b>${owner}</b>Mei owns Fern &amp; Kettle. She has a personal Gmail and a business email, hello@fernandkettle.example.</div><p class="legend">Which account should own the profile?</p>${opt('email','personal','Mei’s personal Gmail',undefined,S.v.email==='personal')}${opt('email','business','Mei’s business account: hello@fernandkettle.example',undefined,S.v.email==='business')}${opt('email','me','Your own account (you’re the consultant)',undefined,S.v.email==='me')}`,
+ read:()=>S.v.email=val('email'),
+ check:()=>S.v.email==='business'?[1,'Right. The owner keeps control, and staff changes never lock her out.']:S.v.email==='me'?[0,'Never own a client’s listing. Ask the owner to add you as a Manager instead.']:[0,'It works, but a business account is safer. If Mei shares or leaves that Gmail, the profile goes with it.']},
+{t:'Search first',what:'Google may already have a basic listing for the business, made from public information.',h:'Search before you create',why:'Google often makes a basic listing from public data. Creating a second one makes a duplicate, which breaks the rules.',
+ f:()=>`<div class="brief"><b>Search results for “Fern &amp; Kettle”</b>Fern &amp; Kettle Tea House · 2150 Example Street · Not claimed</div><p class="legend">What do you do?</p>${opt('claim','claim','Claim the existing listing',undefined,S.v.claim==='claim')}${opt('claim','new','Create a new profile, so it’s clean',undefined,S.v.claim==='new')}`,
+ read:()=>S.v.claim=val('claim'),
+ check:()=>S.v.claim==='claim'?[1,'Yes. Claim it and keep its reviews and history.']:[0,'That makes a duplicate. Google may merge or remove it, and the reviews stay on the old one.']},
+{t:'Name and category',what:'The name customers see, and the main label that tells Google what kind of business this is.',h:'Business name and main category',why:'The name must match the real sign. The main category is the strongest relevance signal, so pick the most specific true one.',
+ f:()=>`<div class="brief"><b>${owner}</b>The sign says “Fern &amp; Kettle.” We serve loose-leaf tea, pots for the table and pastries. We also sell tea to take home.</div><div class="field"><label for="name">Business name</label><input type="text" id="name" value="${esc(S.v.name)}" placeholder="Type the name"></div><div class="field"><label for="cat">Main category</label><select id="cat"><option value="">Choose one</option>${['Cafe','Coffee shop','Tea house','Tea store','Restaurant','Bakery'].map(c=>`<option ${S.v.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>`,
+ read:()=>{S.v.name=gv('name').trim();S.v.cat=gv('cat')},
+ check:()=>{const m=[];if(!S.v.name)m.push('Add the name.');else if(STUFF.test(S.v.name)||norm(S.v.name).length>norm('Fern & Kettle Tea House').length)m.push('Keep the name to the real sign. Extra words like a city or “best” count as keyword stuffing.');else if(!norm(S.v.name).startsWith('fernkettle'))m.push('Use the name exactly as it appears on the sign.');if(S.v.cat!=='Tea house')m.push(S.v.cat==='Tea store'?'Tea store fits the take-home sales. Save it for a second category; most customers come to sit and drink.':'Pick the most specific true category. People sit and drink tea here.');return m.length?[0,m]:[1,'Clean name, specific category.']}},
+{t:'Business type',what:'Whether customers come to the business, or the business goes to them.',h:'How do customers reach you?',why:'A storefront shows its address. A service-area business travels to customers and hides its address.',
+ f:()=>`<div class="brief"><b>${owner}</b>Customers come in and sit down. We don’t deliver.</div>${opt('type','store','A place customers visit',undefined,S.v.type==='store')}${opt('type','area','We travel to customers (service area)',undefined,S.v.type==='area')}${opt('type','both','Both',undefined,S.v.type==='both')}`,
+ read:()=>S.v.type=val('type'),
+ check:()=>S.v.type==='store'?[1,'Right. A tea room needs its address shown.']:[0,'Mei doesn’t travel to customers. Choosing a service area would hide the address people need.']},
+{t:'Location and contact',what:'The address, phone and website on the profile. With the name, these are called NAP.',h:'Address, phone and website',why:'Name, address and phone should match the website exactly. Matching details build Google’s trust in the listing.',
+ f:()=>`<div class="brief"><b>Website footer (fernandkettle.example)</b>Fern &amp; Kettle · 2150 Example Street, Vancouver, BC · (604) 555-0142</div><div class="field"><label for="addr">Street address</label><input type="text" id="addr" value="${esc(S.v.addr)}" placeholder="e.g. 100 Main Street, Vancouver, BC"></div><div class="field"><label for="phone">Phone</label><input type="text" id="phone" value="${esc(S.v.phone)}" placeholder="(604) 555-0000"></div><div class="field"><label for="web">Website</label><input type="text" id="web" value="${esc(S.v.web)}" placeholder="example.com"></div>`,
+ read:()=>{S.v.addr=gv('addr').trim();S.v.phone=gv('phone').trim();S.v.web=gv('web').trim()},
+ check:()=>{const m=[];if(!/2150/.test(S.v.addr)||!/example\s*(street|st)/i.test(S.v.addr))m.push('The address should match the website: 2150 Example Street.');if(S.v.phone.replace(/\D/g,'').slice(-10)!=='6045550142')m.push('Check the phone number against the website footer.');if(!/fernandkettle\.example/i.test(S.v.web))m.push('Add the business website, fernandkettle.example.');return m.length?[0,m]:[1,'Everything matches the website. Good.']}},
+{t:'Verify',what:'Google’s check that the business is real and that you run it, before edits go live.',h:'Who verifies the business?',why:'Google checks the business is real before edits go live, often with a short video of the shop, signage and tools.',
+ f:()=>`<p class="legend">Google asks for a video showing the shop, the sign and proof of management. Who records it?</p>${opt('verify','owner','Mei, the owner, at the shop',undefined,S.v.verify==='owner')}${opt('verify','me','You, from photos Mei sends',undefined,S.v.verify==='me')}${opt('verify','skip','Skip it and edit anyway',undefined,S.v.verify==='skip')}`,
+ read:()=>S.v.verify=val('verify'),
+ check:()=>S.v.verify==='owner'?[1,'Right. Google asks representatives to work with the owner on verification.']:S.v.verify==='skip'?[0,'Unverified edits don’t publish. Verification comes first.']:[0,'Verification proves who runs the business. The owner should do it, live, at the shop.']},
+{t:'Complete it',what:'The details that answer customers’ questions: hours, the owner’s description and attributes.',h:'Hours, description and attributes',why:'A complete profile answers customers’ questions before they ask. Write the description like a person: what it is, what it sells, why go.',
+ f:()=>`<div class="brief"><b>${owner}</b>Open Tuesday to Sunday, 9 to 5. Closed Mondays. Step-free entrance, a small patio, free Wi-Fi, takeout. No delivery. Opened in a 1920s corner shop; we steep everything to order.</div><p class="legend">Hours</p>${DAYS.map(d=>`<div class="hours"><span>${d}</span><input type="text" data-d="${d}" data-k="o" value="${esc(S.v.hours[d].o)}" placeholder="9 AM" aria-label="${d} opens"><input type="text" data-d="${d}" data-k="c" value="${esc(S.v.hours[d].c)}" placeholder="5 PM" aria-label="${d} closes"><label><input type="checkbox" data-d="${d}" data-k="closed" ${S.v.hours[d].closed?'checked':''}> Closed</label></div>`).join('')}<div class="field" style="margin-top:16px"><label for="desc">Description (from the business)</label><textarea id="desc" maxlength="750" placeholder="What it is, what it sells, why go, when it’s open">${esc(S.v.desc)}</textarea><div class="count" id="cnt">${S.v.desc.length} / 750</div></div><p class="legend">Attributes</p><div class="grid2">${['Wheelchair-accessible entrance','Outdoor seating','Free Wi-Fi','Takeout','Delivery','Live music'].map(a=>opt('attr',a,a,'checkbox',S.v.attrs.includes(a))).join('')}</div>`,
+ read:()=>{document.querySelectorAll('[data-d]').forEach(e=>{const h=S.v.hours[e.dataset.d];if(e.dataset.k==='closed')h.closed=e.checked;else h[e.dataset.k]=e.value.trim()});S.v.desc=gv('desc');S.v.attrs=vals('attr')},
+ check:()=>{const m=[];const h=S.v.hours;if(!h.Mon.closed)m.push('Mark Monday closed.');if(['Tue','Wed','Thu','Fri','Sat','Sun'].some(d=>h[d].closed||!/^9/.test(h[d].o)||!/^(17|5)/.test(h[d].c)))m.push('Set Tuesday to Sunday, 9 AM to 5 PM.');const d=S.v.desc.trim();if(d.length<150)m.push('Write a fuller description: aim for 150 to 750 characters.');if(STUFF.test(d)||(d.match(/tea/gi)||[]).length>6)m.push('The description reads like keyword stuffing. Write it for a person.');if(/(elevate|unparalleled|nestled|delve|tapestry|experience the)/i.test(d))m.push('Some phrases sound AI-written. Use plain, specific words.');const want=['Wheelchair-accessible entrance','Outdoor seating','Free Wi-Fi','Takeout'];if(want.some(a=>!S.v.attrs.includes(a))||S.v.attrs.some(a=>!want.includes(a)))m.push('Attributes must be true: step-free entrance, patio, Wi-Fi and takeout. No delivery.');return m.length?[0,m]:[1,'Complete, honest and readable. This profile is ready.']}}
+];
+
+const EDIT=[
+{t:'Holiday hours',what:'Special hours replace the regular hours on specific dates, like holidays.',h:'Set special hours',why:'Special hours override regular hours for a date. Without them, customers drive to a locked door.',
+ f:()=>`<div class="brief"><b>Message from Mei</b>We’re closed for two days over the holidays. Regular hours otherwise.</div><p class="legend">Where does this go?</p>${opt('special','special','Special hours: closed on those two dates',undefined,S.v.special==='special')}${opt('special','regular','Change regular hours to closed on those two weekdays',undefined,S.v.special==='regular')}${opt('special','post','Just write a Google Post about it',undefined,S.v.special==='post')}`,
+ read:()=>S.v.special=val('special'),
+ check:()=>S.v.special==='special'?[1,'Right. Special hours change only those dates. A post is a nice extra.']:S.v.special==='regular'?[0,'That changes every week, not just the holiday.']:[0,'A post helps, but the hours on the profile would still say open.']},
+{t:'Review reply',what:'A public response from the owner, shown under a customer’s review.',h:'Reply to a 1-star review',why:'Future customers read the reply more than the complaint. Thank, own it, name one action, invite them back.',
+ f:()=>`<div class="brief"><b>New review · 1 star</b>“Waited 20 minutes for a pot of tea on Saturday. Nice room but way too slow.”</div><div class="field"><label for="reply">Your reply as the owner</label><textarea id="reply" placeholder="Thank → own it → one action → invite back">${esc(S.v.reply)}</textarea><div class="count">${S.v.reply.trim().split(/\s+/).filter(Boolean).length} words</div></div>`,
+ read:()=>S.v.reply=gv('reply'),
+ check:()=>{const r=S.v.reply.toLowerCase(),m=[];if(r.split(/\s+/).filter(Boolean).length<20)m.push('Too short. Aim for 30 to 100 words.');if(r.split(/\s+/).filter(Boolean).length>100)m.push('Too long. Keep it under 100 words.');if(!/thank/.test(r))m.push('Start by thanking them.');if(!/(sorry|apolog)/.test(r))m.push('Own the problem: say sorry for the wait.');if(/(you were wrong|not true|lie|liar|your fault)/.test(r))m.push('Never argue in public.');if(!/(saturday|staff|extra|faster|wait|busy)/.test(r))m.push('Name one specific action, like more staff on Saturdays.');if(!/(come back|visit|see you|next time|again)/.test(r))m.push('Invite them back.');return m.length?[0,m]:[1,'Calm, specific and kind. That’s a reply that wins the next customer.']}},
+{t:'Google Post',what:'A short update on the profile: news, an offer or an event, with an optional button.',h:'Write this week’s post',why:'Posts show the profile is alive. Keep it short, true and useful, with one clear button.',
+ f:()=>`<div class="brief"><b>Message from Mei</b>New winter tea this week: smoked pear oolong. Pastries pair well with it.</div><div class="field"><label for="post">Post text</label><textarea id="post" maxlength="1500" placeholder="Two to four sentences">${esc(S.v.post)}</textarea><div class="count">${S.v.post.length} characters</div></div><div class="field"><label for="cta">Button</label><select id="cta"><option value="">Choose a button</option>${['Learn more','Call now','Order online','Sign up'].map(c=>`<option ${S.v.cta===c?'selected':''}>${c}</option>`).join('')}</select></div>`,
+ read:()=>{S.v.post=gv('post');S.v.cta=gv('cta')},
+ check:()=>{const p=S.v.post.trim(),m=[];if(p.length<60)m.push('Add a little more: what it is and why to come in.');if(p.length>400)m.push('Too long. Keep it under 400 characters.');if(!/oolong/i.test(p))m.push('Name the new tea.');if(STUFF.test(p))m.push('Skip keyword lists and “best.”');if(/(order online|sign up)/i.test(S.v.cta))m.push('Mei has no online ordering or sign-up. Pick a button that works.');if(!S.v.cta)m.push('Choose a button.');return m.length?[0,m]:[1,'Short, true, with a working button. Post it.']}},
+{t:'Second category',what:'Extra categories for other things the business really does.',h:'Add a secondary category',why:'Up to nine extra categories are allowed, but each must describe something the business really does.',
+ f:()=>`<div class="brief"><b>${owner}</b>About a third of our sales are loose-leaf tea and teapots to take home.</div><div class="grid2">${['Tea store','Coffee shop','Bakery','Restaurant','Gift shop'].map(c=>opt('cat2',c,c,'checkbox',S.v.cat2.includes(c))).join('')}</div>`,
+ read:()=>S.v.cat2=vals('cat2'),
+ check:()=>{const c=S.v.cat2;if(c.length===1&&c[0]==='Tea store')return[1,'Exactly. Tea store is honest and brings in people shopping for tea.'];const m=[];if(!c.includes('Tea store'))m.push('Take-home tea sales make Tea store an honest second category.');const pad=c.filter(x=>x!=='Tea store');if(pad.length)m.push(`Drop ${pad.join(', ')}: they don’t describe what Fern & Kettle mainly does. That’s padding.`);return[0,m]}},
+{t:'Photos',what:'Pictures the owner adds to show the outside, the inside, products and the team.',h:'Pick photos to upload',why:'Real, recent photos of the outside, inside, products and team help people recognise the place.',
+ f:()=>`<p class="legend">Choose the photos to add this month.</p>${[['front','The storefront and sign, taken this week'],['room','The tea room with customers’ faces out of shot'],['pot','A pot of the new oolong on a table'],['team','Mei and the team behind the counter, with permission'],['stock','A beautiful tea photo from a stock website'],['old','The opening-day photo from 2019']].map(([v,l])=>opt('ph',v,l,'checkbox',S.v.photos.includes(v))).join('')}`,
+ read:()=>S.v.photos=vals('ph'),
+ check:()=>{const p=S.v.photos,m=[];['front','room','pot','team'].forEach(k=>{if(!p.includes(k))m.push({front:'Add the storefront so people recognize it.',room:'Add the room.',pot:'Add the product shot.',team:'Add the team photo.'}[k])});if(p.includes('stock'))m.push('No stock photos. They aren’t the real business and can be removed.');if(p.includes('old'))m.push('Skip the old photo this month. Recent is the point.');return m.length?[0,m]:[1,'Four real, recent, varied photos. Perfect.']}}
+];
+
+function gv(id){const e=document.getElementById(id);return e?e.value:''}
+function val(n){const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:''}
+function vals(n){return[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value)}
+const list=()=>S.tab==='setup'?SETUP:EDIT;
+const key=(tab,i)=>tab+i;
+
+function renderSteps(){const L=list();document.getElementById('steps').innerHTML=L.map((s,i)=>`<li class="${S.done[key(S.tab,i)]?'done':''}"><button data-i="${i}" ${i===S.i?'aria-current="step"':''}><span class="dot">${S.done[key(S.tab,i)]?'✓':i+1}</span><span class="lbl">${s.t}</span></button></li>`).join('')}
+function renderPanel(){const s=list()[S.i];const last=S.i===list().length-1;document.getElementById('panel').innerHTML=`<p class="note" style="padding:0;margin:0 0 6px">${S.tab==='setup'?'Set up':'Edit and manage'} · step ${S.i+1} of ${list().length}</p><h2>${s.h}</h2><div class="learn"><div class="lb"><h3>What this is</h3><p>${s.what}</p></div><div class="lb"><h3>Why it matters</h3><p>${s.why}</p></div></div><form id="f">${s.f()}<div class="act"><button class="btn" type="submit">Check my answer</button>${S.i>0?'<button class="btn ghost" type="button" id="back">Back</button>':''}${!last||S.tab==='setup'?`<button class="btn ghost" type="button" id="next">${last?'Go to editing':'Next'}</button>`:''}</div></form><div class="fb" id="fb"></div>`}
+function renderPreview(){const v=S.v,blank='<span class="empty">missing</span>';const open=DAYS.filter(d=>!v.hours[d].closed&&v.hours[d].o).map(d=>d).join(', ');const cats=[v.cat,...v.cat2].filter(Boolean);document.getElementById('preview').innerHTML=`<div class="cname">${v.name?esc(v.name):'Business name'}</div><div class="cmeta">${cats.length?esc(cats.join(' · ')):'No category yet'}${v.claim==='claim'?' · Claimed':''}${v.verify==='owner'?' · Verified':''}</div><div class="crow" style="margin-top:10px"><b>Address</b><span>${v.type==='area'?'Hidden (service area)':v.addr?esc(v.addr):blank}</span></div><div class="crow"><b>Phone</b><span>${v.phone?esc(v.phone):blank}</span></div><div class="crow"><b>Website</b><span>${v.web?esc(v.web):blank}</span></div><div class="crow"><b>Hours</b><span>${open?esc(open)+(v.hours.Tue.o?` · ${esc(v.hours.Tue.o)}–${esc(v.hours.Tue.c)}`:''):blank}${v.special==='special'?'<br>Holiday closure set':''}</span></div><div class="crow"><b>About</b><span>${v.desc.trim()?esc(v.desc.trim().slice(0,140))+(v.desc.length>140?'…':''):blank}</span></div>${v.attrs.length?`<div class="chips">${v.attrs.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`:''}${v.post.trim()?`<div class="crow" style="margin-top:8px"><b>Latest post</b><span>${esc(v.post.trim().slice(0,90))}${v.post.length>90?'…':''}</span></div>`:''}${v.reply.trim()?`<div class="crow"><b>Reply</b><span>Owner replied to 1 review</span></div>`:''}${v.photos.length?`<div class="crow"><b>Photos</b><span>${v.photos.filter(p=>p!=='stock'&&p!=='old').length} new this month</span></div>`:''}`}
+function renderProg(){const n=Object.keys(S.done).length,t=SETUP.length+EDIT.length;document.getElementById('barfill').style.width=(n/t*100)+'%';document.getElementById('progtext').textContent=n===t?`All ${t} tasks done. This profile is in great shape.`:`${n} of ${t} tasks done`}
+function save(){try{localStorage.setItem('udcsim1',JSON.stringify({v:S.v,done:S.done}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('udcsim1')||'null');if(d){Object.assign(S.v,d.v);S.done=d.done||{}}}catch(e){}}
+function render(){document.getElementById('tab-setup').setAttribute('aria-selected',S.tab==='setup');document.getElementById('tab-edit').setAttribute('aria-selected',S.tab==='edit');renderSteps();renderPanel();renderPreview();renderProg()}
+function go(tab,i){list()[S.i].read&&document.getElementById('f')&&list()[S.i].read();S.tab=tab;S.i=i;save();render();document.getElementById('panel').scrollIntoView({block:'nearest'})}
+
+document.addEventListener('submit',e=>{if(e.target.id!=='f')return;e.preventDefault();const s=list()[S.i];s.read();const[ok,msg]=s.check();const fb=document.getElementById('fb');const items=Array.isArray(msg)?msg:[msg];fb.className='fb show '+(ok?'good':'warn');fb.innerHTML=ok?`<b>Nice work.</b> ${esc(items[0])}`:`<b>Not yet.</b><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;if(ok)S.done[key(S.tab,S.i)]=1;else delete S.done[key(S.tab,S.i)];save();renderSteps();renderPreview();renderProg()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tab-setup')go('setup',0);else if(b.id==='tab-edit')go('edit',0);else if(b.id==='next'){S.i<list().length-1?go(S.tab,S.i+1):go('edit',0)}else if(b.id==='back')go(S.tab,S.i-1);else if(b.dataset.i)go(S.tab,+b.dataset.i)});
+document.addEventListener('input',e=>{if(e.target.id==='desc'){const c=document.getElementById('cnt');if(c)c.textContent=e.target.value.length+' / 750'}const s=list()[S.i];if(s.read){s.read();renderPreview();save()}});
+document.addEventListener('change',e=>{const s=list()[S.i];if(s.read){s.read();renderPreview();save()}});
+load();render();
+}
+</script>
+</body>
+</html>
